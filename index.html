@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ЮгЭндуро — техника для настоящего оффроуда">
+<title>ЮгЭндуро — техника для настоящего оффроуда</title>
+<style>
+:root{--a:#ff6500;--bg:#090909;--p:#121212;--t:#f4f4f4;--m:#9a9a9a;--l:#292929}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(circle at 15% 0%,color-mix(in srgb,var(--a) 15%,transparent),transparent 35%),var(--bg);color:var(--t)}
+a{color:inherit;text-decoration:none}.warn{background:#ff3600;color:#fff;text-align:center;font-weight:1000;padding:10px;font-size:12px;letter-spacing:.04em}.wrap{width:min(1180px,calc(100% - 24px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--l)}
+.nav{min-height:70px;display:flex;align-items:center;gap:14px;justify-content:space-between}.logo{font-size:22px;font-weight:1000}.logo span{color:var(--a)}nav{display:flex;gap:6px;flex-wrap:wrap}
+button,input,select{font:inherit}.nav button,.theme{border:1px solid var(--l);background:var(--p);color:var(--t);border-radius:11px;padding:9px 11px;font-weight:900;cursor:pointer;transition:.2s}.nav button:hover,.theme:hover{transform:translateY(-2px);border-color:var(--a)}
+.hero{padding:64px 0 35px}.ey{color:var(--a);font-size:12px;font-weight:1000;letter-spacing:.12em}.hero h1{font-size:clamp(42px,7vw,82px);line-height:.9;letter-spacing:-.06em;max-width:850px;margin:12px 0}.hero p{color:var(--m);max-width:760px}.slogan{color:var(--t)!important;font-size:21px;font-weight:1000}
+.tabs{display:flex;gap:7px;overflow:auto;margin-bottom:15px}.tab{white-space:nowrap;border:1px solid var(--l);background:var(--p);color:var(--m);border-radius:999px;padding:10px 14px;font-weight:1000;cursor:pointer}.tab.active{background:var(--a);color:#111;border-color:var(--a)}
+.tools{display:grid;grid-template-columns:1fr 180px 140px 140px;gap:8px;margin-bottom:18px}.tools>*{background:var(--p);color:var(--t);border:1px solid var(--l);border-radius:11px;padding:12px;outline:none}.tools>*:focus{border-color:var(--a)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{position:relative;overflow:hidden;background:var(--p);border:1px solid var(--l);border-radius:19px;transition:.24s;box-shadow:0 16px 40px #0005}.card:hover{transform:translateY(-5px);border-color:var(--a)}
+.photo{height:235px;background:#eee;display:grid;place-items:center;position:relative;overflow:hidden}.photo img{width:100%;height:100%;object-fit:contain}.photo .tag{position:absolute;right:9px;top:9px;background:#000b;color:#fff;border-radius:8px;padding:5px 7px;font-size:10px;font-weight:900}
+.body{padding:15px}.maker{color:var(--a);font-size:11px;font-weight:1000}.title{font-size:20px;font-weight:1000;margin:4px 0 8px}.chips{display:flex;gap:5px;flex-wrap:wrap}.chip{border:1px solid var(--l);color:var(--m);border-radius:999px;padding:4px 7px;font-size:10px}
+.price{display:flex;justify-content:space-between;align-items:end;margin-top:13px}.now{font-size:21px;font-weight:1000}.old{text-decoration:line-through;color:#777;font-size:11px}.disc{background:#19d16a;color:#07110a;border-radius:7px;padding:5px 7px;font-size:10px;font-weight:1000}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid var(--l)}.spec{background:#ffffff06;border-radius:8px;padding:7px;font-size:11px}.spec b{display:block;color:var(--m);font-size:9px;margin-bottom:2px}.actions{display:flex;gap:7px;margin-top:10px}.btn{flex:1;border:0;border-radius:10px;padding:10px;background:var(--a);color:#111;font-weight:1000;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn.alt{background:transparent;border:1px solid var(--l);color:var(--t)}.stock{position:absolute;left:9px;bottom:9px;background:#0b0b0b;color:#fff;border:1px solid #444;border-radius:7px;padding:4px 6px;font-size:9px;font-weight:900}
+footer{border-top:1px solid var(--l);margin-top:65px;padding:27px 0 35px;color:var(--m);font-size:12px}.foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px}.legal{font-size:10px;line-height:1.55;margin-top:13px}.contact a{display:block;margin:5px 0;color:var(--t)}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:12px;z-index:50}.modal.open{display:flex}.box{position:relative;width:min(900px,100%);max-height:92vh;overflow:auto;background:var(--p);border:1px solid var(--l);border-radius:18px;padding:18px}.x{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:9px;background:#000;color:#fff;border:1px solid #333;cursor:pointer;font-size:20px}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.gallery img{width:100%;height:170px;object-fit:contain;background:#eee;border-radius:9px}
+body.green{--a:#5aff38}body.teal{--a:#00e5d6}body.light{--a:#111;--bg:#f4f4f4;--p:#fff;--t:#111;--m:#666;--l:#ddd;background:#f4f4f4}.light .warn{background:#111;color:#fff}.light .stock{background:#111}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.tools{grid-template-columns:1fr 1fr}.nav{align-items:flex-start;flex-direction:column;padding:9px 0}}
+@media(max-width:620px){.wrap{width:calc(100% - 16px)}.hero{padding-top:42px}.hero h1{font-size:48px}.grid{grid-template-columns:1fr}.tools{grid-template-columns:1fr}.foot{grid-template-columns:1fr}.photo{height:245px}.gallery{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="warn">ЗАКАЗ ИЗ КИТАЯ ОСУЩЕСТВЛЯЕТСЯ ЗА ЮАНИ!!! КРИПТОВАЛЮТОЙ!!!</div>
+<header><div class="wrap nav">
+<div class="logo">ЮГ<span>ЭНДУРО</span></div>
+<nav><button onclick="scrollTo({top:document.getElementById('catalog').offsetTop-80,behavior:'smooth'})">Каталог</button><button onclick="setTab('exclusive')">Эксклюзив</button><button onclick="document.getElementById('contacts').scrollIntoView({behavior:'smooth'})">Контакты</button></nav>
+<div><button class="theme" onclick="setTheme('orange')">🟠</button><button class="theme" onclick="setTheme('green')">🟢</button><button class="theme" onclick="setTheme('teal')">🩵</button><button class="theme" onclick="setTheme('light')">⚪</button></div>
+</div></header>
+<main id="catalog" class="wrap">
+<section class="hero"><div class="ey">ЮгЭндуро / OFF-ROAD</div><h1>Техника для настоящего оффроуда</h1><p class="slogan">Агрессивный каталог для тех, кто не ищет ровных дорог.</p><p>Поиск, сортировка по цене, фильтр по классу, рабочие характеристики и адаптация под смартфон — одна версия сайта для ПК и телефона.</p></section>
+<section>
+<div class="tabs"><button class="tab active" data-t="all">Все</button><button class="tab" data-t="light">Лайт эндуро</button><button class="tab" data-t="mid">Что-то посерьёзнее</button><button class="tab" data-t="hard">Хард эндуро</button><button class="tab" data-t="exclusive">Эксклюзив</button></div>
+<div class="tools"><input id="q" placeholder="Поиск по названию / производителю"><select id="sort"><option value="">Сортировка</option><option value="up">Сначала дешевле</option><option value="down">Сначала дороже</option></select><input id="min" type="number" placeholder="Цена от"><input id="max" type="number" placeholder="Цена до"></div>
+<div id="grid" class="grid"></div>
+</section>
+</main>
+<footer id="contacts"><div class="wrap foot">
+<div><div class="logo">ЮГ<span>ЭНДУРО</span></div><div style="margin-top:7px">Техника для настоящего оффроуда.</div><div class="legal">Все права защищены. Торговая компания ООО «ЮгЭндуро», владельцем является Буга А.Д. Информация не является публичной офертой. Перед покупкой необходимо уточнить комплектацию, характеристики, наличие и цену.</div></div>
+<div class="contact"><b style="color:var(--t)">Поддержка</b><a href="tel:+78616840637">8 (861) 68-406-37</a><a href="tel:+79531121362">8 953 112-13-62</a></div>
+<div class="contact"><b style="color:var(--t)">Адрес</b><div>Улица Пушкина, дом Колотушкина</div><b style="display:block;margin-top:11px;color:var(--t)">Telegram</b><a href="https://t.me/" target="_blank" rel="noopener">Перейти в Telegram ↗</a></div>
+</div></footer>
+<div id="modal" class="modal" onclick="if(event.target===this)closeModal()"><div class="box"><button class="x" onclick="closeModal()">×</button><div id="mc"></div></div></div>
+<script>
+const M=[
+["Kayo K1L","Kayo","light",150,12,"карбюратор NIBBI PE24","перевёрнутая телескопическая 800 мм","моноамортизатор 360 мм","19/16",150000,11,"https://kayo.ru/catalog/mototsikly/mototsikl-kayo-k1-l-150-mx-4t-cb150-19-16-2026/"],
+["Kayo K1 MX","Kayo","mid",250,21,"карбюратор NIBBI PE30","перевёрнутая 800 мм, регулируемая","моноамортизатор 360 мм","21/18",180000,8,"https://energyatv.by/katalog/motocikly/jenduro-motocikly/kayo-motocikl-jenduro-k1-l-150-mx-19-16"],
+["Kayo T2 MX 250","Kayo","mid",250,21,"карбюратор NIBBI PE30","перевёрнутая 800 мм, регулируемая","моноамортизатор 420 мм, регулируемый","21/18",195000,14,"https://kayo.ru/catalog/mototsikly/"],
+["Kayo K2 Pro","Kayo","hard",300,30,"уточнять по версии","перевёрнутая регулируемая","регулируемый моноамортизатор","21/18",200000,6,"https://kayo.ru/catalog/mototsikly/"],
+["JHL Z1","JHL","light",150,12,"карбюратор","перевёрнутая вилка","моноамортизатор","19/16",160000,12,"https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1200&q=85"],
+["JHL LX5","JHL","hard",300,30,"карбюратор / версия","перевёрнутая регулируемая","моноамортизатор","21/18",220000,7,"https://images.unsplash.com/photo-1558981359-219d6364d672?auto=format&fit=crop&w=1200&q=85"],
+["BSE Z1","BSE","light",150,12,"NB-PE26","SX 790 мм, Ø33/43, ход 200 мм","SX 335 мм, преднатяг","19/16",112000,9,"https://velocitygroup.ru/images/B0Z1EB033GWH1-1.jpg",160000,30],
+["BSE Z2","BSE","mid",250,17,"NB-PE28","перевёрнутая / версия 19/16","моноамортизатор","19/16",108000,15,"https://velocitygroup.ru/images/BZ2LKA015GWH1-1.jpg",180000,40],
+["BSE Z3","BSE","hard",300,25,"Nibbi PE30","SX 810 мм, Ø48/51, ход 180 мм, регулировка","SX 325 мм, регулировка","21/18",210000,5,"https://velocitygroup.ru/images/BZ300ND030HGH1-1.jpg"],
+["BSE Z3L","BSE","hard",300,25,"карбюратор / версия","перевёрнутая регулируемая","регулируемый моноамортизатор","21/18",200000,10,"https://velocitygroup.ru/images/BZ300ND030HGH1-1.jpg"],
+["Motoland XR 250","Motoland","mid",250,21,"карбюратор","перевёрнутая","моноамортизатор","21/18",185000,13,"https://images.unsplash.com/photo-1609630875171-b1321377ee65?auto=format&fit=crop&w=1200&q=85"],
+["KTM Enduro","KTM","hard",300,40,"инжектор","WP XPLOR / по модели","WP PDS / по модели","21/18",1000000,5,"https://images.unsplash.com/photo-1558980664-10ea6c5a9f6a?auto=format&fit=crop&w=1200&q=85"],
+["Yamaha Enduro","Yamaha","hard",250,30,"инжектор","KYB / по модели","KYB / по модели","21/18",1100000,8,"https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=1200&q=85"],
+["Husqvarna Enduro","Husqvarna","hard",300,40,"инжектор","WP XACT / по модели","WP XACT / по модели","21/18",1200000,6,"https://images.unsplash.com/photo-1558980394-0c1f4b1f7b2d?auto=format&fit=crop&w=1200&q=85"],
+["Husky F6 250","Husky","exclusive",250,null,"уточняется у поставщика","уточняется у поставщика","уточняется у поставщика","уточняется",500000000,5,"https://images.unsplash.com/photo-1558980664-10ea6c5a9f6a?auto=format&fit=crop&w=1200&q=85","$500 000 000"]
+];
+let tab="all";
+const F=n=>new Intl.NumberFormat("ru-RU").format(n)+" ₽";
+function setTheme(t){document.body.className=t;localStorage.setItem("yug-theme",t)}
+setTheme(localStorage.getItem("yug-theme")||"orange");
+function setTab(t){tab=t;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.t===t));render()}
+function render(){
+ let q=document.getElementById("q").value.toLowerCase().trim(),min=+document.getElementById("min").value||0,max=+document.getElementById("max").value||Infinity,s=document.getElementById("sort").value;
+ let a=M.map((x,i)=>({x,i})).filter(o=>(tab==="all"||o.x[2]===tab)&&(o.x[0]+" "+o.x[1]).toLowerCase().includes(q)&&o.x[9]>=min&&o.x[9]<=max);
+ if(s==="up")a.sort((a,b)=>a.x[9]-b.x[9]);if(s==="down")a.sort((a,b)=>b.x[9]-a.x[9]);
+ document.getElementById("grid").innerHTML=a.map(o=>card(o.x,o.i)).join("")||'<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--m)">Ничего не найдено.</div>';
+}
+function card(x,i){let [name,brand,cat,cc,hp,feed,front,rear,wheel,price,stock,img,old,discount]=x;
+return `<article class="card"><div class="photo"><img src="${img}" alt="${name}" loading="lazy" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('beforeend','<div style="color:#666;font-weight:900;text-align:center;padding:20px">Фото ${name}<br><small>изображение не загрузилось</small></div>')"><span class="tag">ФОТО КАТАЛОГА</span></div><div class="body"><div class="maker">${brand}${cat==="exclusive"?" · ЭКСКЛЮЗИВ":""}</div><div class="title">${name}</div><div class="chips"><span class="chip">${cc} см³</span><span class="chip">${hp?hp+" л.с.":"мощность уточняется"}</span><span class="chip">${wheel}</span></div><div class="price"><div>${old?`<div class="old">${typeof old==="string"?old:F(old)}</div>`:""}<div class="now">${cat==="exclusive"?"$500 000 000":F(price)}</div></div>${discount?`<span class="disc">−${discount}% 🔥</span>`:""}</div><div class="specs"><div class="spec"><b>Питание</b>${feed}</div><div class="spec"><b>Передняя</b>${front}</div><div class="spec"><b>Задняя</b>${rear}</div><div class="spec"><b>Класс</b>${cat==="light"?"Лайт эндуро":cat==="mid"?"Что-то посерьёзнее":cat==="hard"?"Хард эндуро":"Эксклюзив"}</div></div><div class="actions"><button class="btn" onclick="openModal(${i})">Характеристики</button><button class="btn alt" onclick="tg()">Запросить</button></div></div><span class="stock">В наличии: ${stock} шт.</span></article>`}
+function openModal(i){let x=M[i],[name,brand,cat,cc,hp,feed,front,rear,wheel,price,stock,img,old,discount]=x;document.getElementById("mc").innerHTML=`<h2>${brand} ${name}</h2><div class="gallery">${[1,2,3].map(()=>`<img src="${img}" alt="${name}">`).join("")}</div><div class="specs" style="margin-top:14px"><div class="spec"><b>Двигатель</b>${cc} см³ · ${hp?hp+" л.с.":"уточняется"}</div><div class="spec"><b>Питание</b>${feed}</div><div class="spec"><b>Передняя подвеска</b>${front}</div><div class="spec"><b>Задняя подвеска</b>${rear}</div><div class="spec"><b>Колёса</b>${wheel}</div><div class="spec"><b>Наличие</b>${stock} шт.</div><div class="spec"><b>Цена</b>${cat==="exclusive"?"$500 000 000":F(price)}</div><div class="spec"><b>Производитель</b>${brand}</div></div>`;document.getElementById("modal").classList.add("open")}
+function closeModal(){document.getElementById("modal").classList.remove("open")}
+function tg(){window.open("https://t.me/","_blank","noopener")}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>setTab(b.dataset.t));
+["q","sort","min","max"].forEach(id=>document.getElementById(id).addEventListener("input",render));
+document.addEventListener("keydown",e=>e.key==="Escape"&&closeModal());render();
+</script>
+</body>
+</html>
